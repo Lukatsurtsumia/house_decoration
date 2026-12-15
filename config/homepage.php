@@ -190,15 +190,15 @@ return [
                 'name' => 'ჭერი ნებისმიერ ოთახში',
                 'description' => 'მისაღები, საძინებელი, აბაზანა თუ სამზარეულო. ორთქლი და ტენი ფირს არ აზიანებს, ფირის ფასში პროფილიც შედის, მონტაჟი კი ცალკე ითვლება, კვადრატული მეტრით. პატარა ოთახებზე მოქმედებს მინიმალური ღირებულება.',
                 'photo' => 'concrete-room-2',
-                'prices' => ['finishes.matte', 'finishes.satin', 'finishes.gloss', 'finishes.premium', 'work', 'minimum'],
+                'prices' => ['finishes.matte', 'finishes.satin', 'finishes.gloss', 'finishes.premium', 'minimum'],
                 'preset' => [],
             ],
             [
                 'name' => 'სანათები და კვანძები',
                 'description' => 'სპოტებისა და ჭაღის ადგილებს, მილებსა და სავენტილაციო ხვრელებს მონტაჟისას ვამზადებთ.',
                 'photo' => 'hallway-light-lines',
-                'prices' => ['extras.lights', 'extras.pipes', 'extras.corners'],
-                'preset' => ['lights' => 4],
+                'prices' => ['extras.lights', 'extras.chandelier', 'extras.pipes', 'extras.corners'],
+                'preset' => ['lights' => 4, 'chandelier' => 1],
             ],
             [
                 'name' => 'პროფილები და ნიშები',
@@ -229,11 +229,12 @@ return [
         ],
 
         // Our work, charged on top of the film for every square meter of ceiling.
-        'work' => ['name' => 'ჭერის მონტაჟი', 'price' => 50, 'unit' => 'მ²'],
+        'work' => ['name' => 'ჭერის მონტაჟი', 'price' => 30, 'unit' => 'მ²'],
 
         // Counted add-ons. `step` defaults to 1.
         'extras' => [
-            'lights' => ['name' => 'სანათის წერტილი', 'hint' => 'სპოტი ან ჭაღის ადგილი', 'price' => 12, 'unit' => 'ცალი'],
+            'lights' => ['name' => 'სანათის წერტილი', 'hint' => 'წერტილოვანი სანათი (სპოტი)', 'price' => 12, 'unit' => 'ცალი'],
+            'chandelier' => ['name' => 'ჭაღი', 'hint' => 'გამაგრებული ადგილი ჭაღის დასაკიდად', 'price' => 50, 'unit' => 'ცალი'],
             'pipes' => ['name' => 'მილი ან ვენტილაცია', 'hint' => 'გამჭოლი ხვრელი ფირში', 'price' => 10, 'unit' => 'ცალი'],
             'corners' => ['name' => 'დამატებითი კუთხე', 'hint' => 'თუ ოთახი მართკუთხა არ არის', 'price' => 4, 'unit' => 'ცალი'],
             'curtain' => ['name' => 'ფარდის ნიშა', 'hint' => 'ნიშის სიგრძე მეტრებში', 'price' => 110, 'unit' => 'მ', 'step' => 0.5],
@@ -321,7 +322,7 @@ return [
             ],
             [
                 'question' => 'რა შედის ფასში და რა ითვლება ცალკე?',
-                'answer' => 'ფირის კვადრატული მეტრის ფასი პროფილსაც მოიცავს. ცალკე ითვლება მონტაჟი ({work} ₾ მ²-ზე), სანათის წერტილი ({extras.lights} ₾), მილი ან სავენტილაციო ხვრელი ({extras.pipes} ₾), დამატებითი კუთხე ({extras.corners} ₾), ფარდის ნიშა ({extras.curtain} ₾ მეტრზე) და ჩრდილოვანი პროფილი ({perimeter.shadow} ₾ მეტრზე).',
+                'answer' => 'ფირის კვადრატული მეტრის ფასი პროფილსაც მოიცავს. ცალკე ითვლება მონტაჟი ({work} ₾ მ²-ზე), სანათის წერტილი ({extras.lights} ₾), ჭაღი ({extras.chandelier} ₾), მილი ან სავენტილაციო ხვრელი ({extras.pipes} ₾), დამატებითი კუთხე ({extras.corners} ₾), ფარდის ნიშა ({extras.curtain} ₾ მეტრზე) და ჩრდილოვანი პროფილი ({perimeter.shadow} ₾ მეტრზე).',
             ],
             [
                 'question' => 'რა განსხვავებაა მქრქალ, სატინ, პრიალა და პრემიუმ ჭერს შორის?',

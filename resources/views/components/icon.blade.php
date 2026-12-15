@@ -44,5 +44,24 @@
         @case('close')
             <path d="M6 6l12 12M18 6 6 18" />
             @break
+
+        {{-- Calculator add-ons, named after their keys in pricing.extras. --}}
+        @case('extra-lights')
+            <path d="M3 5h18" /><path d="M8 5v2.5a4 4 0 0 0 8 0V5" /><path d="M12 15v1.5M7 14l-1 1.2M17 14l1 1.2M12 19.5v1" />
+            @break
+        @case('extra-chandelier')
+            <path d="M12 2v6" /><path d="M4.5 9.5c0 2.8 3.4 4.5 7.5 4.5s7.5-1.7 7.5-4.5" /><path d="M8 11.5V9M16 11.5V9M12 14v3" />
+            <path d="M4.5 9.5V7.8M19.5 9.5V7.8" /><path d="M10.5 17h3l-.6 3.2a.9.9 0 0 1-1.8 0Z" />
+            <circle cx="4.5" cy="6.3" r="1.2" /><circle cx="19.5" cy="6.3" r="1.2" /><circle cx="8" cy="7.6" r="1" /><circle cx="16" cy="7.6" r="1" />
+            @break
+        @case('extra-pipes')
+            <path d="M3 9h6M15 9h6" /><path d="M9.5 3v18M14.5 3v18" /><path d="M9.5 9h5" stroke-dasharray="1.5 1.5" />
+            @break
+        @case('extra-corners')
+            <path d="M5 20V9l5-5h9" /><path d="M5 9h5V4" stroke-dasharray="1.5 1.5" />
+            @break
+        @case('extra-curtain')
+            <path d="M3 4h18" /><path d="M6 4c1.6 5 1.6 11 0 16M10 4c-.8 6 0 12 1 16M18 4c-1.6 5-1.6 11 0 16M14 4c.8 6 0 12-1 16" />
+            @break
     @endswitch
 </svg>

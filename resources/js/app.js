@@ -406,6 +406,42 @@ if (calculator) {
             }
         }
 
+        // Chandeliers hang across the middle of the room: a warm glow with a ring of arms. The area
+        // label then moves below them (see fitAreaLabel).
+        const chandeliers = Math.min(room.extras.chandelier ?? 0, 6);
+        let labelBelow = null;
+
+        if (chandeliers > 0) {
+            const glow = svgElement('radialGradient', { id: 'plan-chandelier-glow' });
+            glow.append(
+                svgElement('stop', { offset: '0%', 'stop-color': '#f5b841', 'stop-opacity': 0.6 }),
+                svgElement('stop', { offset: '100%', 'stop-color': '#f5b841', 'stop-opacity': 0 }),
+            );
+            defs.append(glow);
+
+            const size = Math.max(0.55, Math.min(1, h / 140, w / (chandeliers * 56)));
+            const ring = 12 * size;
+            const cy = y + h * 0.42;
+
+            for (let i = 0; i < chandeliers; i++) {
+                const cx = x + (w * (i + 1)) / (chandeliers + 1);
+                const arms = Array.from({ length: 8 }, (_, arm) => {
+                    const angle = (Math.PI / 4) * arm;
+                    return [cx + Math.cos(angle) * ring, cy + Math.sin(angle) * ring];
+                });
+
+                nodes.push(
+                    svgElement('circle', { cx, cy, r: 30 * size, fill: 'url(#plan-chandelier-glow)' }),
+                    ...arms.map(([ax, ay]) => svgElement('line', { x1: cx, y1: cy, x2: ax, y2: ay, stroke: '#b7862a', 'stroke-width': 1 })),
+                    svgElement('circle', { cx, cy, r: ring, fill: 'none', stroke: '#b7862a', 'stroke-width': 1.25 }),
+                    ...arms.map(([ax, ay]) => svgElement('circle', { cx: ax, cy: ay, r: 3.2 * size, fill: '#f5b841', stroke: '#b7862a', 'stroke-width': 1 })),
+                    svgElement('circle', { cx, cy, r: 4.5 * size, fill: '#fff', stroke: '#b7862a', 'stroke-width': 1.5 }),
+                );
+            }
+
+            labelBelow = cy + ring + 6 * size;
+        }
+
         const pipes = Math.min(room.extras.pipes ?? 0, 8);
 
         for (let i = 0; i < pipes; i++) {
@@ -432,12 +468,13 @@ if (calculator) {
         );
 
         plan.replaceChildren(...nodes);
-        fitAreaLabel(areaLabel, x, y, w, h);
+        fitAreaLabel(areaLabel, x, y, w, h, labelBelow);
     };
 
     // Keep the area label inside the drawn room: shrink it when it is too wide, and turn it
     // along the long side of tall, narrow rooms.
-    const fitAreaLabel = (label, x, y, w, h) => {
+    // `below`: when chandeliers are drawn in the middle, the label sits under them if there is room.
+    const fitAreaLabel = (label, x, y, w, h, below = null) => {
         const padding = 10;
         const largest = 24;
 
@@ -446,10 +483,16 @@ if (calculator) {
         const vertical = length > w - padding * 2 && h > w;
         const along = (vertical ? h : w) - padding * 2;
         const across = (vertical ? w : h) - padding;
-        const size = Math.max(9, Math.min(largest, (largest * along) / length, across * 0.75));
+        let size = Math.max(9, Math.min(largest, (largest * along) / length, across * 0.75));
+        let baseline = y + h / 2 + size * 0.35;
+
+        if (below !== null && !vertical) {
+            size = Math.max(9, Math.min(size, (y + h - 6 - below) / 0.85));
+            baseline = below + size * 0.85;
+        }
 
         label.style.fontSize = `${size}px`;
-        label.setAttribute('y', y + h / 2 + size * 0.35);
+        label.setAttribute('y', baseline);
 
         if (vertical) {
             label.setAttribute('transform', `rotate(-90 ${x + w / 2} ${y + h / 2})`);

@@ -137,12 +137,23 @@
                         <legend class="text-sm font-semibold text-ink">{{ $labels['extras'] }}</legend>
                         <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                             @foreach ($pricing['extras'] as $key => $extra)
-                                <div data-calc-extra-row="{{ $key }}" class="flex items-center justify-between gap-3 rounded-xl border border-line px-4 py-3">
-                                    <div class="min-w-0">
-                                        <p id="calc-extra-{{ $key }}" class="text-sm font-semibold text-ink">{{ $extra['name'] }}</p>
-                                        <p class="text-xs text-muted">
-                                            <x-price :amount="$extra['price']" :unit="$extra['unit']" :currency="$pricing['currency']" />
-                                        </p>
+                                {{-- Light fittings get a warm tile, matching their glow on the room plan. --}}
+                                @php $warm = in_array($key, ['lights', 'chandelier'], true); @endphp
+                                <div data-calc-extra-row="{{ $key }}" class="flex items-center justify-between gap-3 rounded-xl border border-line px-3 py-3 sm:px-4">
+                                    <div class="flex min-w-0 items-center gap-3">
+                                        <span @class([
+                                            'grid size-10 shrink-0 place-items-center rounded-lg ring-1',
+                                            'bg-amber-50 text-amber-700 ring-amber-200/70' => $warm,
+                                            'bg-mist text-ink-soft ring-line' => ! $warm,
+                                        ])>
+                                            <x-icon :name="'extra-'.$key" class="size-6" stroke-width="1.5" />
+                                        </span>
+                                        <div class="min-w-0">
+                                            <p id="calc-extra-{{ $key }}" class="text-sm font-semibold text-ink">{{ $extra['name'] }}</p>
+                                            <p class="text-xs text-muted">
+                                                <x-price :amount="$extra['price']" :unit="$extra['unit']" :currency="$pricing['currency']" />
+                                            </p>
+                                        </div>
                                     </div>
                                     <div class="flex shrink-0 items-center rounded-lg border border-line">
                                         <button

@@ -149,7 +149,8 @@ return [
             'premium' => ['name' => 'Premium European', 'unit' => 'm²'],
         ],
         'extras' => [
-            'lights' => ['name' => 'Light point', 'hint' => 'Spotlight or chandelier', 'unit' => 'pc'],
+            'lights' => ['name' => 'Light point', 'hint' => 'Spotlight', 'unit' => 'pc'],
+            'chandelier' => ['name' => 'Chandelier', 'hint' => 'A reinforced point to hang a chandelier', 'unit' => 'pc'],
             'pipes' => ['name' => 'Pipe or vent', 'hint' => 'An opening through the film', 'unit' => 'pc'],
             'corners' => ['name' => 'Extra corner', 'hint' => 'If the room is not rectangular', 'unit' => 'pc'],
             'curtain' => ['name' => 'Curtain niche', 'hint' => 'Niche length in meters', 'unit' => 'm'],
@@ -225,7 +226,7 @@ return [
             ],
             [
                 'question' => 'What is included in the price, and what costs extra?',
-                'answer' => 'The price per square meter of film includes the profile. Charged separately: installation ({work} ₾ per m²), light points ({extras.lights} ₾ each), pipe or vent openings ({extras.pipes} ₾ each), extra corners ({extras.corners} ₾ each), a curtain niche ({extras.curtain} ₾ per meter) and a shadow gap profile ({perimeter.shadow} ₾ per meter).',
+                'answer' => 'The price per square meter of film includes the profile. Charged separately: installation ({work} ₾ per m²), light points ({extras.lights} ₾ each), chandeliers ({extras.chandelier} ₾ each), pipe or vent openings ({extras.pipes} ₾ each), extra corners ({extras.corners} ₾ each), a curtain niche ({extras.curtain} ₾ per meter) and a shadow gap profile ({perimeter.shadow} ₾ per meter).',
             ],
             [
                 'question' => 'What is the difference between matte, satin, gloss and premium ceilings?',

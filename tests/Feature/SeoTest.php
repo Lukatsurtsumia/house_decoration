@@ -54,7 +54,7 @@ class SeoTest extends TestCase
 
         $this->assertSame('Plafondi', $business['name']);
         $this->assertSame(['თბილისი', 'მცხეთა', 'რუსთავი'], array_column($business['areaServed'], 'name'));
-        $this->assertSame([25, 30, 35, 40, 50], array_column(array_column($business['hasOfferCatalog']['itemListElement'], 'priceSpecification'), 'price'));
+        $this->assertSame([25, 30, 35, 40, 30], array_column(array_column($business['hasOfferCatalog']['itemListElement'], 'priceSpecification'), 'price'));
     }
 
     public function test_placeholder_contacts_are_not_given_to_google(): void

@@ -150,7 +150,7 @@ class LocalizationTest extends TestCase
         $this->assertSame('Полотно и профиль (Премиум европейский)', $estimate->rooms[0]['lines'][0]['label']);
         $this->assertSame('Монтаж потолка', $estimate->rooms[0]['lines'][1]['label']);
         $this->assertSame('Точка освещения', $estimate->rooms[0]['lines'][2]['label']);
-        $this->assertSame(1632.0, $estimate->total);
+        $this->assertSame(1272.0, $estimate->total);
     }
 
     /**
