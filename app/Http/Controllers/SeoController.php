@@ -53,7 +53,7 @@ class SeoController extends Controller
         $contact = $content['contact'];
         $headings = $content['llms'];
         $line = fn (array $item, string $prefix = '') => "- {$item['name']}: {$prefix}{$item['price']} {$currency}".(isset($item['unit']) ? " / {$item['unit']}" : '');
-        // array_values: price lists are keyed ("matte", "tile"…), and keyed lines from one language
+        // array_values: price lists are keyed ("matte", "lights"…), and keyed lines from one language
         // would overwrite the same keys from another when the sections are merged.
         $lines = fn (array $items, string $prefix = '') => array_values(array_map(fn (array $item) => $line($item, $prefix), $items));
 
@@ -66,7 +66,6 @@ class SeoController extends Controller
             ...$lines($pricing['finishes']),
             $line($pricing['work']),
             $line($pricing['minimum']),
-            ...$lines(array_filter($pricing['walls'], fn (array $wall) => $wall['price'] > 0), '+'),
             ...$lines($pricing['extras']),
             ...$lines($pricing['perimeter']),
             '',

@@ -8,7 +8,9 @@
 
         <x-seo :content="$content" />
 
-        @fonts
+        {{-- The font plugin writes a woff2 rule and an older woff rule for every font. The later rule wins, so
+             browsers downloaded both files. Every browser we support reads woff2, so only those rules are kept. --}}
+        {!! preg_replace('~@font-face\s*\{[^}]*format\("woff"\);[^}]*\}\s*~', '', (string) \Illuminate\Support\Facades\Vite::fonts()) !!}
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>

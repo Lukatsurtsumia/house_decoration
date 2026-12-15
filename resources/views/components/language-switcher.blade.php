@@ -8,7 +8,7 @@
 
 <details data-lang-switcher {{ $attributes->merge(['class' => 'relative']) }}>
     <summary
-        aria-label="{{ $content['ui']['language'] }}: {{ $locales[$current]['name'] }}"
+        aria-label="{{ $locales[$current]['label'] }}, {{ $content['ui']['language'] }}: {{ $locales[$current]['name'] }}"
         class="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-lg border border-line px-2.5 text-sm font-semibold text-ink transition-colors hover:bg-mist [&::-webkit-details-marker]:hidden"
     >
         <x-icon name="globe" class="size-4 text-ink-soft" />

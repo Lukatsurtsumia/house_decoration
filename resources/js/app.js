@@ -138,8 +138,13 @@ if (heroSlideshow) {
         const bar = bars[current];
         if (!autoplay || !bar) return;
 
-        void bar.offsetWidth; // restart the CSS animation
-        bar.classList.add('is-running');
+        // Restart the CSS animation two frames later instead of forcing a layout to do it.
+        const index = current;
+        requestAnimationFrame(() =>
+            requestAnimationFrame(() => {
+                if (current === index) bar.classList.add('is-running');
+            }),
+        );
     };
 
     const setThumb = (thumb, isActive) => {
@@ -219,15 +224,14 @@ if (heroSlideshow) {
     restartProgress();
 }
 
-// Calculator: rooms are measured by length x width; the price follows the finish, wall type and add-ons.
+// Calculator: rooms are measured by length x width; the price follows the finish and add-ons.
 const calculator = document.querySelector('[data-calculator]');
 
 if (calculator) {
-    const { currency, minimum, work, finishes, walls, extras, perimeter, dimensions, maxRooms, labels, intl } = JSON.parse(
+    const { currency, minimum, work, finishes, extras, perimeter, dimensions, maxRooms, labels, decimal, thousands } = JSON.parse(
         calculator.dataset.calculatorConfig,
     );
     const finishKeys = Object.keys(finishes);
-    const wallKeys = Object.keys(walls);
     const extraKeys = Object.keys(extras);
     const perimeterKeys = Object.keys(perimeter);
 
@@ -237,7 +241,6 @@ if (calculator) {
     const areaOutput = calculator.querySelector('[data-calc-area]');
     const perimeterOutput = calculator.querySelector('[data-calc-perimeter-length]');
     const finishInputs = Array.from(calculator.querySelectorAll('[data-calc-finish]'));
-    const wallInputs = Array.from(calculator.querySelectorAll('[data-calc-wall]'));
     const perimeterInputs = Array.from(calculator.querySelectorAll('[data-calc-perimeter]'));
     const linesBox = calculator.querySelector('[data-calc-lines]');
     const totalOutput = calculator.querySelector('[data-calc-total]');
@@ -253,8 +256,12 @@ if (calculator) {
         width: calculator.querySelector('[data-calc-dimension-range="width"]'),
     };
 
-    const money = new Intl.NumberFormat(intl, { maximumFractionDigits: 2 });
-    const number = new Intl.NumberFormat(intl, { maximumFractionDigits: 2 });
+    // Format in English, then swap in the page's own separators ("1,350.5" becomes "1 350,5" in Georgian).
+    const english = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+    const number = {
+        format: (value) => english.format(value).replace(/[,.]/g, (mark) => (mark === ',' ? thousands : decimal)),
+    };
+    const money = number;
     const formatMoney = (value) => `${money.format(value)} ${currency}`;
 
     const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -278,7 +285,6 @@ if (calculator) {
         length: dimensions.length,
         width: dimensions.width,
         finish: finishKeys[0],
-        wall: wallKeys[0],
         extras: Object.fromEntries(extraKeys.map((key) => [key, 0])),
         perimeter: Object.fromEntries(perimeterKeys.map((key) => [key, false])),
     });
@@ -294,7 +300,6 @@ if (calculator) {
     const quoteRoom = (room) => {
         const { area, edge } = measure(room);
         const finish = finishes[room.finish];
-        const wall = walls[room.wall];
         const ceilingCost = area * finish.price;
         const lines = [
             {
@@ -305,11 +310,6 @@ if (calculator) {
             // Our work is charged on top of the film, for every square meter.
             { label: work.name, detail: `${number.format(area)} ${work.unit} × ${formatMoney(work.price)}`, amount: area * work.price },
         ];
-
-        // Tile and porcelain walls add a fixing charge along the whole perimeter.
-        if (wall.price > 0) {
-            lines.push({ label: wall.name, detail: `${number.format(edge)} ${wall.unit} × ${formatMoney(wall.price)}`, amount: edge * wall.price });
-        }
 
         extraKeys.forEach((key) => {
             const quantity = room.extras[key];
@@ -531,9 +531,6 @@ if (calculator) {
         finishInputs.forEach((input) => {
             input.checked = input.value === room.finish;
         });
-        wallInputs.forEach((input) => {
-            input.checked = input.value === room.wall;
-        });
         perimeterInputs.forEach((input) => {
             input.checked = room.perimeter[input.dataset.calcPerimeter];
         });
@@ -596,7 +593,7 @@ if (calculator) {
                     const item = element('li', 'flex items-baseline justify-between gap-4');
                     const description = element('span', 'min-w-0');
 
-                    description.append(line.label, element('span', 'text-white/40', ` · ${line.detail}`));
+                    description.append(line.label, element('span', 'text-white/60', ` · ${line.detail}`));
                     item.append(description, element('span', 'whitespace-nowrap tabular-nums', formatMoney(line.amount)));
                     list.append(item);
                 });
@@ -654,13 +651,6 @@ if (calculator) {
     finishInputs.forEach((input) => {
         input.addEventListener('change', () => {
             rooms[active].finish = input.value;
-            update();
-        });
-    });
-
-    wallInputs.forEach((input) => {
-        input.addEventListener('change', () => {
-            rooms[active].wall = input.value;
             update();
         });
     });
@@ -724,7 +714,7 @@ if (calculator) {
 
     pdfForm?.addEventListener('submit', () => {
         pdfForm.querySelector('[data-calc-pdf-rooms]').value = JSON.stringify(
-            rooms.map(({ length, width, finish, wall, extras, perimeter }) => ({ length, width, finish, wall, extras, perimeter })),
+            rooms.map(({ length, width, finish, extras, perimeter }) => ({ length, width, finish, extras, perimeter })),
         );
     });
 
@@ -737,7 +727,6 @@ if (calculator) {
             Object.entries(preset).forEach(([key, value]) => {
                 if (key === 'length' || key === 'width') room[key] = value;
                 if (key === 'finish' && finishes[value]) room.finish = value;
-                if (key === 'wall' && walls[value]) room.wall = value;
                 if (key in extras) room.extras[key] = Math.max(room.extras[key], value);
                 if (key in perimeter) room.perimeter[key] = Boolean(value);
             });

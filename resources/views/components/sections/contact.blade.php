@@ -15,6 +15,8 @@
     }
 @endphp
 
+{{-- Tells Cloudflare not to hide the email behind its extra script (it slowed phones and needs JavaScript to show the address). --}}
+<!--email_off-->
 <section id="contact" class="scroll-mt-16 bg-jade-50 py-16 sm:py-20">
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
         <div data-reveal class="lg:col-span-6">
@@ -57,3 +59,4 @@
         @endif
     </div>
 </section>
+<!--/email_off-->

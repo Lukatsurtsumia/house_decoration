@@ -82,7 +82,7 @@
             style="--slide-duration: 6s"
             class="order-first rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white lg:order-last lg:col-span-5"
         >
-            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 lg:aspect-[4/5] lg:max-h-[calc(100svh-12rem)] lg:w-full">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5 sm:aspect-[16/10] ring-1 ring-white/10 lg:aspect-[4/5] lg:max-h-[calc(100svh-12rem)] lg:w-full">
                 @foreach ($hero['slides'] as $i => $slide)
                     <figure
                         data-slide

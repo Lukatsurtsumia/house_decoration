@@ -11,14 +11,15 @@
         'minimum' => $pricing['minimum']['price'],
         'work' => $pricing['work'],
         'finishes' => $pricing['finishes'],
-        'walls' => $pricing['walls'],
         'extras' => $pricing['extras'],
         'perimeter' => $pricing['perimeter'],
         'dimensions' => $dimensions,
         'maxRooms' => $calculator['max_rooms'],
         'labels' => $labels,
-        // Number style of the page's language, e.g. "4,5" in Georgian and Russian, "4.5" in English.
-        'intl' => $content['locales'][app()->getLocale()]['intl'],
+        // Number style of the page's language, the same as in the PDF: "1 350" and "4,5" in Georgian and
+        // Russian, "1,350" and "4.5" in English. Browsers disagree on Georgian, so it is not left to them.
+        'decimal' => $content['locales'][app()->getLocale()]['decimal'],
+        'thousands' => $content['locales'][app()->getLocale()]['thousands'],
     ];
 @endphp
 
@@ -45,16 +46,15 @@
                         data-calc-rooms
                         class="-ml-4 flex min-w-0 flex-1 items-center gap-2 overflow-x-auto px-4 [mask-image:linear-gradient(to_right,black_calc(100%-1rem),transparent)] [scrollbar-width:none] sm:ml-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:[mask-image:none] [&::-webkit-scrollbar]:hidden"
                     ></div>
-                    {{-- With very large text on a narrow phone the button shrinks to "+"; aria-label keeps its name. --}}
+                    {{-- On phones the button shows a short word (or only "+" with very large text); screen readers always hear the full name. --}}
                     <button
                         type="button"
                         data-calc-add
-                        aria-label="{{ $labels['add_room'] }}"
                         class="flex shrink-0 items-center gap-1.5 rounded-lg border border-dashed border-ink/25 px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-ink-soft transition-colors hover:border-jade hover:text-jade-700"
                     >
                         <span aria-hidden="true">+</span>
-                        <span class="sm:hidden @max-[15rem]:hidden">{{ $labels['add_room_short'] }}</span>
-                        <span class="hidden sm:inline">{{ $labels['add_room'] }}</span>
+                        <span aria-hidden="true" class="sm:hidden @max-[15rem]:hidden">{{ $labels['add_room_short'] }}</span>
+                        <span class="sr-only sm:not-sr-only">{{ $labels['add_room'] }}</span>
                     </button>
                 </div>
 
@@ -118,37 +118,15 @@
                 <div class="space-y-8 p-4 sm:p-6 lg:col-span-7">
                     <fieldset>
                         <legend class="text-sm font-semibold text-ink">{{ $labels['finish'] }}</legend>
-                        <div class="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
+                        <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
                             @foreach ($pricing['finishes'] as $key => $finish)
                                 <label class="flex cursor-pointer flex-col items-start gap-3 rounded-xl border border-line p-3 transition hover:border-ink/30 has-checked:border-jade has-checked:bg-jade-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-jade sm:p-4">
                                     <input type="radio" name="calc-finish" value="{{ $key }}" data-calc-finish class="sr-only" @checked($loop->first)>
                                     <span class="swatch swatch-{{ $key }} size-8 rounded-md ring-1 ring-ink/10"></span>
                                     <span>
-                                        {{-- Long names ("Глянцевый") may hyphenate in the three narrow columns on small phones. --}}
+                                        {{-- Long names ("Премиум европейский") may wrap or hyphenate in the narrow columns. --}}
                                         <span class="block text-sm font-semibold text-ink hyphens-auto [overflow-wrap:anywhere]">{{ $finish['name'] }}</span>
                                         <x-price :amount="$finish['price']" :unit="$finish['unit']" :currency="$pricing['currency']" class="text-xs text-muted" />
-                                    </span>
-                                </label>
-                            @endforeach
-                        </div>
-                    </fieldset>
-
-                    <fieldset>
-                        <legend class="text-sm font-semibold text-ink">{{ $labels['walls'] }}</legend>
-                        <p class="mt-1 text-xs leading-relaxed text-muted">{{ $labels['walls_hint'] }}</p>
-                        {{-- One row per wall type on phones, where the labels are too long for three columns. --}}
-                        <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3">
-                            @foreach ($pricing['walls'] as $key => $wall)
-                                <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line p-3 transition hover:border-ink/30 has-checked:border-jade has-checked:bg-jade-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-jade sm:flex-col sm:items-start sm:p-4">
-                                    <input type="radio" name="calc-wall" value="{{ $key }}" data-calc-wall class="sr-only" @checked($loop->first)>
-                                    <span class="swatch swatch-{{ $key }} size-6 shrink-0 rounded-md ring-1 ring-ink/10 sm:size-8"></span>
-                                    <span class="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 sm:block">
-                                        <span class="block text-sm font-semibold text-ink">{{ $wall['label'] }}</span>
-                                        @if ($wall['price'] > 0)
-                                            <x-price :amount="$wall['price']" :unit="$wall['unit']" prefix="+" :currency="$pricing['currency']" class="shrink-0 text-xs whitespace-nowrap text-muted" />
-                                        @else
-                                            <span class="shrink-0 text-xs whitespace-nowrap text-muted">{{ $labels['wall_included'] }}</span>
-                                        @endif
                                     </span>
                                 </label>
                             @endforeach

@@ -17,7 +17,7 @@
     --color-mist: #f3f5f1;
     --color-paper: #ffffff;
 
-    --color-jade: #0f8a5f;
+    --color-jade: #0d8058; /* 4.9:1 with white text, passes WCAG AA */
     --color-jade-700: #0b6b4a;
     --color-jade-100: #d2ebdf;
     --color-jade-50: #ecf6f1;
@@ -82,7 +82,10 @@
 
 /* Slideshow: the bar under the active thumbnail fills up and drives autoplay (see app.js). */
 .thumb-progress {
-    width: 0;
+    /* Grown with scale, not width, so the bar never makes the browser re-lay-out the page. */
+    width: 100%;
+    transform-origin: left;
+    scale: 0 1;
 }
 
 .thumb-progress.is-running {
@@ -95,7 +98,7 @@
 
 @keyframes thumb-progress {
     to {
-        width: 100%;
+        scale: 1 1;
     }
 }
 
@@ -172,29 +175,11 @@
     background: linear-gradient(135deg, #d4d8d3 0%, #ffffff 42%, #cfd4ce 58%, #f1f3f0 100%);
 }
 
-/* Wall swatches: plain plaster, small tiles, large porcelain slabs. */
-.swatch-plaster {
-    background: linear-gradient(135deg, #ece9e2 0%, #e0dcd3 100%);
+/* Premium: a warm, pearl-like sheen. */
+.swatch-premium {
+    background: linear-gradient(135deg, #f7f4ec 0%, #e4dccb 45%, #fbfaf6 70%, #ebe5d8 100%);
 }
 
-.swatch-tile {
-    background-color: #f7f8f6;
-    background-image:
-        linear-gradient(#c3c8c2 1px, transparent 1px),
-        linear-gradient(90deg, #c3c8c2 1px, transparent 1px);
-    background-position: -1px -1px;
-    background-size: 8px 8px;
-}
-
-.swatch-porcelain {
-    background-color: #e9e7e3;
-    background-image:
-        linear-gradient(#b9bdb7 1px, transparent 1px),
-        linear-gradient(90deg, #b9bdb7 1px, transparent 1px),
-        linear-gradient(135deg, #f6f5f2 0%, #dedbd5 60%, #efede9 100%);
-    background-position: -1px -1px, -1px -1px, 0 0;
-    background-size: 16px 16px, 16px 16px, 100% 100%;
-}
 
 /* Room plan drawing. */
 .plan-label {

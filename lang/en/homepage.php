@@ -124,7 +124,7 @@ return [
         'items' => [
             [
                 'name' => 'A ceiling for any room',
-                'description' => 'Living room, bedroom, bathroom or kitchen. Steam and moisture do not harm the film, the film price includes the profile, and installation is charged separately, per square meter. Fixing into tiles or porcelain stoneware is charged separately, per meter of wall. A minimum charge applies to small rooms.',
+                'description' => 'Living room, bedroom, bathroom or kitchen. Steam and moisture do not harm the film, the film price includes the profile, and installation is charged separately, per square meter. A minimum charge applies to small rooms.',
             ],
             [
                 'name' => 'Lights and fittings',
@@ -146,11 +146,7 @@ return [
             'matte' => ['name' => 'Matte', 'unit' => 'm²'],
             'satin' => ['name' => 'Satin', 'unit' => 'm²'],
             'gloss' => ['name' => 'Gloss', 'unit' => 'm²'],
-        ],
-        'walls' => [
-            'plaster' => ['label' => 'Plaster / concrete', 'name' => 'Standard wall', 'unit' => 'm'],
-            'tile' => ['label' => 'Tiles', 'name' => 'Fixing into tiles', 'unit' => 'm'],
-            'porcelain' => ['label' => 'Porcelain stoneware', 'name' => 'Fixing into porcelain stoneware', 'unit' => 'm'],
+            'premium' => ['name' => 'Premium European', 'unit' => 'm²'],
         ],
         'extras' => [
             'lights' => ['name' => 'Light point', 'hint' => 'Spotlight or chandelier', 'unit' => 'pc'],
@@ -180,9 +176,6 @@ return [
             'area' => 'Area',
             'perimeter' => 'Perimeter',
             'finish' => 'Finish',
-            'walls' => 'Walls',
-            'walls_hint' => 'The profile is fixed to the walls, so the wall material affects the price too.',
-            'wall_included' => 'Included',
             'extras' => 'Extras',
             'ceiling' => 'Film and profile',
             'minimum' => 'Minimum charge',
@@ -228,19 +221,19 @@ return [
         'items' => [
             [
                 'question' => 'How much does a stretch ceiling cost?',
-                'answer' => 'The price depends on the finish: a square meter of matte ceiling costs {finishes.matte} ₾, satin {finishes.satin} ₾ and gloss {finishes.gloss} ₾. The film price includes the profile, and installation is charged separately: {work} ₾ per square meter. The minimum per ceiling is {minimum} ₾. To see the price for your room, enter its size in the calculator.',
+                'answer' => 'The price depends on the finish: a square meter of matte ceiling costs {finishes.matte} ₾, satin {finishes.satin} ₾, gloss {finishes.gloss} ₾ and premium European {finishes.premium} ₾. The film price includes the profile, and installation is charged separately: {work} ₾ per square meter. The minimum per ceiling is {minimum} ₾. To see the price for your room, enter its size in the calculator.',
             ],
             [
                 'question' => 'What is included in the price, and what costs extra?',
-                'answer' => 'The price per square meter of film includes the profile. Charged separately: installation ({work} ₾ per m²), light points ({extras.lights} ₾ each), pipe or vent openings ({extras.pipes} ₾ each), extra corners ({extras.corners} ₾ each), a curtain niche ({extras.curtain} ₾ per meter) and a shadow gap profile ({perimeter.shadow} ₾ per meter). Fixing into tiles adds {walls.tile} ₾ per meter of wall, and into porcelain stoneware {walls.porcelain} ₾.',
+                'answer' => 'The price per square meter of film includes the profile. Charged separately: installation ({work} ₾ per m²), light points ({extras.lights} ₾ each), pipe or vent openings ({extras.pipes} ₾ each), extra corners ({extras.corners} ₾ each), a curtain niche ({extras.curtain} ₾ per meter) and a shadow gap profile ({perimeter.shadow} ₾ per meter).',
             ],
             [
-                'question' => 'What is the difference between matte, satin and gloss ceilings?',
-                'answer' => 'A matte ceiling looks like a well-painted one and suits any interior. Satin has a soft, silky sheen. A gloss ceiling reflects light, so the room looks taller and more spacious.',
+                'question' => 'What is the difference between matte, satin, gloss and premium ceilings?',
+                'answer' => 'A matte ceiling looks like a well-painted one and suits any interior. Satin has a soft, silky sheen. A gloss ceiling reflects light, so the room looks taller and more spacious. Premium European film is our top-tier option.',
             ],
             [
                 'question' => 'Can I have a stretch ceiling in a bathroom or kitchen?',
-                'answer' => 'Yes. Steam and moisture do not harm the film, so it works well in bathrooms and kitchens. If the walls are finished with tiles or porcelain stoneware, fixing the profile is charged separately.',
+                'answer' => 'Yes. Steam and moisture do not harm the film, so it works well in bathrooms and kitchens.',
             ],
             [
                 'question' => 'Does the old ceiling need to be removed?',

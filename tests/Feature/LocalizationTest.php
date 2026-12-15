@@ -142,15 +142,15 @@ class LocalizationTest extends TestCase
 
     public function test_the_estimate_lines_follow_the_language(): void
     {
-        $room = ['length' => 4.5, 'width' => 4, 'finish' => 'matte', 'wall' => 'tile', 'extras' => [], 'perimeter' => []];
+        $room = ['length' => 4.5, 'width' => 4, 'finish' => 'premium', 'extras' => ['lights' => 1], 'perimeter' => []];
 
         $russian = Content::get('ru');
         $estimate = Estimate::fromRooms([$room], $russian['pricing'], $russian['calculator']['labels']);
 
-        $this->assertSame('Полотно и профиль (Матовый)', $estimate->rooms[0]['lines'][0]['label']);
+        $this->assertSame('Полотно и профиль (Премиум европейский)', $estimate->rooms[0]['lines'][0]['label']);
         $this->assertSame('Монтаж потолка', $estimate->rooms[0]['lines'][1]['label']);
-        $this->assertSame('Крепление к плитке', $estimate->rooms[0]['lines'][2]['label']);
-        $this->assertSame(1401.0, $estimate->total);
+        $this->assertSame('Точка освещения', $estimate->rooms[0]['lines'][2]['label']);
+        $this->assertSame(1632.0, $estimate->total);
     }
 
     /**
@@ -170,7 +170,7 @@ class LocalizationTest extends TestCase
     {
         $response = $this->post(route('estimate.pdf'), [
             'locale' => $locale,
-            'rooms' => json_encode([['length' => 4.5, 'width' => 4, 'finish' => 'matte', 'wall' => 'tile', 'extras' => ['lights' => 2], 'perimeter' => []]]),
+            'rooms' => json_encode([['length' => 4.5, 'width' => 4, 'finish' => 'matte', 'extras' => ['lights' => 2], 'perimeter' => []]]),
         ]);
 
         $response->assertOk();

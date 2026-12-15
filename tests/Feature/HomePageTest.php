@@ -107,12 +107,11 @@ class HomePageTest extends TestCase
 
         $response->assertSeeInOrder([
             'მქრქალი', '25 ₾', '/ მ²',
-            'სატინი', '35 ₾', '/ მ²',
-            'პრიალა', '40 ₾', '/ მ²',
+            'სატინი', '30 ₾', '/ მ²',
+            'პრიალა', '35 ₾', '/ მ²',
+            'პრემიუმ ევროპული', '40 ₾', '/ მ²',
             'ჭერის მონტაჟი', '50 ₾', '/ მ²',
             'ერთი ჭერის მინიმუმი', '180 ₾',
-            'დამაგრება კაფელზე', '+3 ₾', '/ მ',
-            'დამაგრება კერამო-გრანიტზე', '+6 ₾', '/ მ',
             'სანათის წერტილი', '12 ₾', '/ ცალი',
             'მილი ან ვენტილაცია', '10 ₾', '/ ცალი',
             'დამატებითი კუთხე', '4 ₾', '/ ცალი',
@@ -121,16 +120,19 @@ class HomePageTest extends TestCase
         ]);
     }
 
-    public function test_calculator_offers_the_wall_types(): void
+    public function test_calculator_offers_four_finishes_and_no_wall_types(): void
     {
         $response = $this->get('/');
 
-        $response->assertSee('კედლები');
         $response->assertSeeInOrder([
-            'value="plaster" data-calc-wall', 'ბათქაში / ბეტონი', 'ფასში შედის',
-            'value="tile" data-calc-wall', 'კაფელი', '+3 ₾',
-            'value="porcelain" data-calc-wall', 'კერამო-გრანიტი', '+6 ₾',
+            'value="matte" data-calc-finish', 'მქრქალი', '25 ₾',
+            'value="satin" data-calc-finish', 'სატინი', '30 ₾',
+            'value="gloss" data-calc-finish', 'პრიალა', '35 ₾',
+            'value="premium" data-calc-finish', 'პრემიუმ ევროპული', '40 ₾',
         ], false);
+        $response->assertDontSee('data-calc-wall', false);
+        $response->assertDontSee('კაფელ');
+        $response->assertDontSee('კერამო-გრანიტ');
     }
 
     public function test_hero_shows_the_cheapest_finish_price(): void
