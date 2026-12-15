@@ -150,6 +150,29 @@ class HomePageTest extends TestCase
         $this->get('/')->assertSee('21 ₾-დან');
     }
 
+    public function test_hero_shows_only_photos_of_our_own_work(): void
+    {
+        $photos = config('homepage.photos');
+        $response = $this->get('/');
+
+        foreach (config('homepage.hero.slides') as $slide) {
+            $this->assertArrayHasKey($slide['photo'], $photos, 'Hero slide is not one of our photos: '.$slide['photo']);
+            $response->assertSee('images/projects/'.$slide['photo'].'.webp', false);
+        }
+
+        // No stock photos anywhere on the page.
+        $response->assertDontSee('pexels', false);
+        $response->assertDontSee('unsplash', false);
+    }
+
+    public function test_hero_heading_keeps_the_search_words(): void
+    {
+        $html = $this->get('/')->getContent();
+
+        $this->assertMatchesRegularExpression('~<h1>.*გასაჭიმი ჭერები.*ჭერი, რომელიც სივრცის ხასიათს ქმნის.*</h1>~s', $html);
+        $this->assertStringContainsString('href="#projects"', $html);
+    }
+
     public function test_page_calls_the_product_gasachimi_cheri(): void
     {
         $response = $this->get('/');

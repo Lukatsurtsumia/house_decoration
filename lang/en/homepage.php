@@ -41,17 +41,18 @@ return [
 
     'hero' => [
         'eyebrow' => 'Stretch ceilings · Tbilisi',
-        'title' => 'A new ceiling without tearing out the old one',
-        'description' => 'We stretch the ceiling film just below your existing ceiling, so cracks, stains and wiring are hidden from view. We work cleanly and precisely.',
+        'title' => 'A ceiling that sets the character of a room',
+        'description' => 'Modern stretch ceilings, refined lighting and architectural details: precise installation and a flawless finish, without tearing out the old ceiling.',
         'price_label' => 'Price',
+        'price_note' => 'Free measurement',
         'primary_cta' => 'Calculate the price',
-        'secondary_cta' => 'Book a measurement',
+        'secondary_cta' => 'Our work',
         'slides' => [
-            ['alt' => 'Living room with a stretch ceiling and light lines', 'caption' => 'Light lines in a living room'],
-            ['alt' => 'Glossy white stretch ceiling reflecting a chandelier', 'caption' => 'Glossy white ceiling'],
-            ['alt' => 'Living room with a red glossy stretch ceiling', 'caption' => 'Colored gloss ceiling'],
-            ['alt' => 'Bedroom with a stretch ceiling and perimeter lighting', 'caption' => 'Perimeter lighting in a bedroom'],
-            ['alt' => 'Hallway with a stretch ceiling and light lines', 'caption' => 'Light lines in a hallway'],
+            ['caption' => 'Long light lines in a hallway'],
+            ['caption' => 'Living room with built-in tracks'],
+            ['caption' => 'Light lines in a concrete interior'],
+            ['caption' => 'White room with a shadow gap profile'],
+            ['caption' => 'White ceiling with a chandelier, after installation'],
         ],
     ],
 

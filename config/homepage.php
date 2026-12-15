@@ -65,39 +65,21 @@ return [
     'hero' => [
         // Part of the page's main heading, so it carries the words people search for.
         'eyebrow' => 'გასაჭიმი ჭერები · თბილისი',
-        'title' => 'ახალი ჭერი ძველის დაშლის გარეშე',
-        'description' => 'ფირს ვჭიმავთ არსებული ჭერის ქვეშ, ამიტომ ბზარები, ლაქები და გაყვანილობა აღარ ჩანს. ვმუშაობთ სუფთად და ზუსტად.',
+        'title' => 'ჭერი, რომელიც სივრცის ხასიათს ქმნის',
+        'description' => 'თანამედროვე გასაჭიმი ჭერები, დახვეწილი განათება და არქიტექტურული დეტალები: ზუსტი მონტაჟი და უნაკლო დასრულება, ძველი ჭერის დაშლის გარეშე.',
+        // A quiet line under the buttons: the price is there, but it is not the first thing people see.
         'price_label' => 'ფასი',
+        'price_note' => 'აზომვა უფასოა',
         'primary_cta' => 'ფასის დათვლა',
-        'secondary_cta' => 'აზომვის დაჯავშნა',
-        // Stretch-ceiling photos from Pexels (free licence, no attribution required).
-        // Replace them with photos of your own work when you have them.
+        'secondary_cta' => 'ჩვენი ნამუშევრები',
+        // Our own work only: keys from `photos` below (portrait shots, shown in a tall frame beside
+        // the text). The photo's alt text comes from there; the caption runs under the frame.
         'slides' => [
-            [
-                'image' => 'https://images.pexels.com/photos/7005453/pexels-photo-7005453.jpeg?auto=compress&cs=tinysrgb&w=1920',
-                'alt' => 'მისაღები ოთახი გასაჭიმი ჭერით და სანათი ხაზებით',
-                'caption' => 'სანათი ხაზები მისაღებში',
-            ],
-            [
-                'image' => 'https://images.pexels.com/photos/7546319/pexels-photo-7546319.jpeg?auto=compress&cs=tinysrgb&w=1920',
-                'alt' => 'პრიალა თეთრი გასაჭიმი ჭერი, რომელშიც ჭაღი ირეკლება',
-                'caption' => 'პრიალა თეთრი ჭერი',
-            ],
-            [
-                'image' => 'https://images.pexels.com/photos/7173662/pexels-photo-7173662.jpeg?auto=compress&cs=tinysrgb&w=1920',
-                'alt' => 'მისაღები ოთახი წითელი პრიალა გასაჭიმი ჭერით',
-                'caption' => 'ფერადი პრიალა ჭერი',
-            ],
-            [
-                'image' => 'https://images.pexels.com/photos/7195891/pexels-photo-7195891.jpeg?auto=compress&cs=tinysrgb&w=1920',
-                'alt' => 'საძინებელი გასაჭიმი ჭერით და კონტურული განათებით',
-                'caption' => 'კონტურული განათება საძინებელში',
-            ],
-            [
-                'image' => 'https://images.pexels.com/photos/6238607/pexels-photo-6238607.jpeg?auto=compress&cs=tinysrgb&w=1920',
-                'alt' => 'დერეფანი გასაჭიმი ჭერით და სანათი ხაზებით',
-                'caption' => 'სანათი ხაზები დერეფანში',
-            ],
+            ['photo' => 'hallway-light-lines', 'caption' => 'გრძელი სანათი ხაზები დერეფანში'],
+            ['photo' => 'living-room-tracks', 'caption' => 'მისაღები ჩაშენებული ტრეკებით'],
+            ['photo' => 'concrete-room-1', 'caption' => 'სანათი ხაზები ბეტონის ინტერიერში'],
+            ['photo' => 'white-room-shadow-gap', 'caption' => 'თეთრი ოთახი ჩრდილოვანი პროფილით'],
+            ['photo' => 'apartment-entrance-after', 'caption' => 'თეთრი ჭერი ჭაღით, მონტაჟის შემდეგ'],
         ],
     ],
 
