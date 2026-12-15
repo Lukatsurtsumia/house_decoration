@@ -169,7 +169,7 @@ class HomePageTest extends TestCase
     {
         $html = $this->get('/')->getContent();
 
-        $this->assertMatchesRegularExpression('~<h1>.*გასაჭიმი ჭერები.*ჭერი, რომელიც სივრცის ხასიათს ქმნის.*</h1>~s', $html);
+        $this->assertMatchesRegularExpression('~<h1>.*გასაჭიმი ჭერები.*ჭერი, რომელიც სივრცის\s*<span[^>]*>ხასიათს ქმნის</span>.*</h1>~s', $html);
         $this->assertStringContainsString('href="#projects"', $html);
     }
 

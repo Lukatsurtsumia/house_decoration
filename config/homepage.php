@@ -65,11 +65,14 @@ return [
     'hero' => [
         // Part of the page's main heading, so it carries the words people search for.
         'eyebrow' => 'გასაჭიმი ჭერები · თბილისი',
-        'title' => 'ჭერი, რომელიც სივრცის ხასიათს ქმნის',
+        // The heading reads as one sentence; the second part gets its own line in the accent colour.
+        'title' => 'ჭერი, რომელიც სივრცის',
+        'title_accent' => 'ხასიათს ქმნის',
         'description' => 'თანამედროვე გასაჭიმი ჭერები, დახვეწილი განათება და არქიტექტურული დეტალები: ზუსტი მონტაჟი და უნაკლო დასრულება, ძველი ჭერის დაშლის გარეშე.',
-        // A quiet line under the buttons: the price is there, but it is not the first thing people see.
+        // A small strip under the buttons: the price is there, but it is not the first thing people see.
         'price_label' => 'ფასი',
-        'price_note' => 'აზომვა უფასოა',
+        'measure_label' => 'აზომვა',
+        'measure_value' => 'უფასოა',
         'primary_cta' => 'ფასის დათვლა',
         'secondary_cta' => 'ჩვენი ნამუშევრები',
         // Our own work only: keys from `photos` below (portrait shots, shown in a tall frame beside

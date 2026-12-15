@@ -41,10 +41,12 @@ return [
 
     'hero' => [
         'eyebrow' => 'Stretch ceilings · Tbilisi',
-        'title' => 'A ceiling that sets the character of a room',
+        'title' => 'A ceiling that sets',
+        'title_accent' => 'the character of a room',
         'description' => 'Modern stretch ceilings, refined lighting and architectural details: precise installation and a flawless finish, without tearing out the old ceiling.',
         'price_label' => 'Price',
-        'price_note' => 'Free measurement',
+        'measure_label' => 'Measurement',
+        'measure_value' => 'Free',
         'primary_cta' => 'Calculate the price',
         'secondary_cta' => 'Our work',
         'slides' => [
