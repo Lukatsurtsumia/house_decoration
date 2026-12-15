@@ -49,16 +49,20 @@
         'hasOfferCatalog' => [
             '@type' => 'OfferCatalog',
             'name' => $seo['title'],
-            'itemListElement' => array_values(array_map(fn (array $finish) => [
+            // One offer per finish (the film), then our work, which is charged per m² on top of it.
+            'itemListElement' => array_map(fn (array $item) => [
                 '@type' => 'Offer',
-                'itemOffered' => ['@type' => 'Service', 'name' => str_replace(':finish', $finish['name'], $seo['offer'])],
+                'itemOffered' => ['@type' => 'Service', 'name' => $item['name']],
                 'priceSpecification' => [
                     '@type' => 'UnitPriceSpecification',
-                    'price' => $finish['price'],
+                    'price' => $item['price'],
                     'priceCurrency' => 'GEL',
-                    'unitText' => $finish['unit'],
+                    'unitText' => $item['unit'],
                 ],
-            ], $pricing['finishes'])),
+            ], [
+                ...array_values(array_map(fn (array $finish) => ['name' => str_replace(':finish', $finish['name'], $seo['offer'])] + $finish, $pricing['finishes'])),
+                $pricing['work'],
+            ]),
         ],
     ];
 

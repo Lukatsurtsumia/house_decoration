@@ -64,6 +64,7 @@ class SeoController extends Controller
             '',
             "### {$headings['prices']}",
             ...$lines($pricing['finishes']),
+            $line($pricing['work']),
             $line($pricing['minimum']),
             ...$lines(array_filter($pricing['walls'], fn (array $wall) => $wall['price'] > 0), '+'),
             ...$lines($pricing['extras']),

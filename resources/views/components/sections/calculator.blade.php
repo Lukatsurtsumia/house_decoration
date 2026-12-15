@@ -9,6 +9,7 @@
     $calculatorConfig = [
         'currency' => $pricing['currency'],
         'minimum' => $pricing['minimum']['price'],
+        'work' => $pricing['work'],
         'finishes' => $pricing['finishes'],
         'walls' => $pricing['walls'],
         'extras' => $pricing['extras'],

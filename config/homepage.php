@@ -42,7 +42,7 @@ return [
     // price too, so redraw public/images/og-image.jpg when it changes.
     'seo' => [
         'title' => 'გასაჭიმი ჭერები თბილისში: ფასები და მონტაჟი',
-        'description' => 'გასაჭიმი ჭერის მონტაჟი თბილისში, მცხეთასა და რუსთავში. მქრქალი, სატინი და პრიალა ჭერი :price-დან მ²-ზე. დაითვალეთ ფასი ონლაინ და დაჯავშნეთ უფასო აზომვა.',
+        'description' => 'გასაჭიმი ჭერის მონტაჟი თბილისში, მცხეთასა და რუსთავში. მქრქალი, სატინი და პრიალა ფირი :price-დან მ²-ზე. დაითვალეთ ფასი ონლაინ და დაჯავშნეთ უფასო აზომვა.',
         // How each finish is named in Google's price list, e.g. "მქრქალი გასაჭიმი ჭერი".
         'offer' => ':finish გასაჭიმი ჭერი',
         'image' => ['path' => 'images/og-image.jpg', 'width' => 1200, 'height' => 630],
@@ -70,7 +70,7 @@ return [
         'title_accent' => 'ხასიათს ქმნის',
         'description' => 'თანამედროვე გასაჭიმი ჭერები, დახვეწილი განათება და არქიტექტურული დეტალები: ზუსტი მონტაჟი და უნაკლო დასრულება, ძველი ჭერის დაშლის გარეშე.',
         // A small strip under the buttons: the price is there, but it is not the first thing people see.
-        'price_label' => 'ფასი',
+        'price_label' => 'ფირის ფასი',
         'measure_label' => 'აზომვა',
         'measure_value' => 'უფასოა',
         'primary_cta' => 'ფასის დათვლა',
@@ -105,47 +105,34 @@ return [
         'apartment-window-after' => ['width' => 1170, 'height' => 1560, 'alt' => 'თეთრი გასაჭიმი ჭერი სპოტებით აივნის კარის მხრიდან, მონტაჟის შემდეგ'],
     ],
 
-    // One real apartment, start to finish, shown in two tabs of the projects section: before/after sliders
-    // (concrete on the left of the line, the finished ceiling on the right), and how we work next to two
-    // short silent videos from the same job (public/videos).
+    // One real apartment, start to finish: the before/after sliders at the top of the projects section
+    // (concrete on the left of the line, the finished ceiling on the right).
     'transformation' => [
         'labels' => [
             'before' => 'მანამდე',
             'after' => 'შემდეგ',
             'compare' => 'შედარება',
             'drag' => 'გადაათრიეთ ზოლი',
-            'play' => 'ვიდეოს ჩართვა',
-            'pause' => 'ვიდეოს შეჩერება',
         ],
         // `position` picks the part of the photo shown in the square frame (the ceiling).
         'pairs' => [
             ['title' => 'ჭერი ჭაღით', 'before' => 'apartment-entrance-before', 'after' => 'apartment-entrance-after', 'position' => '50% 30%'],
             ['title' => 'ჭერი სპოტებით', 'before' => 'apartment-window-before', 'after' => 'apartment-window-after', 'position' => '50% 30%'],
         ],
-        'process_title' => 'როგორ ვმუშაობთ',
-        'steps' => [
-            ['title' => 'უფასო აზომვა', 'text' => 'მოვალთ თქვენთან, ავზომავთ ოთახს და ზუსტ ფასს იქვე გეტყვით.'],
-            ['title' => 'მონტაჟი', 'text' => 'კედლებზე პროფილს ვამაგრებთ და ფირს ვჭიმავთ. ძველი ჭერის დაშლა საჭირო არ არის.'],
-            ['title' => 'შედეგი', 'text' => 'სწორი, თეთრი ჭერი, რომელშიც ბზარები და სადენები აღარ ჩანს.'],
-        ],
-        // Files in public/videos: <file>.mp4 and the poster <file>.webp.
-        'videos' => [
-            ['file' => 'installation', 'width' => 360, 'height' => 398, 'title' => 'მონტაჟის პროცესი', 'caption' => 'პროფილს კედლების გასწვრივ ვამაგრებთ'],
-            ['file' => 'walkthrough', 'width' => 360, 'height' => 640, 'title' => 'დასრულებული ბინა', 'caption' => 'იგივე ბინა გასაჭიმი ჭერით'],
-        ],
     ],
 
-    // Our work, in one section with three tabs: the before/after sliders and the videos come from
-    // `transformation` above, the gallery from `items` below. One call to action sits under all three.
+    // Our work, all on show in one section: the before/after sliders from `transformation` above, then
+    // the finished projects from `items` below, then one call to action.
     'projects' => [
         'eyebrow' => 'ნამუშევრები',
         'title' => 'ჩვენი შესრულებული პროექტები',
-        'description' => 'რეალური ფოტოები და ვიდეო ჩვენი ობიექტებიდან. შეადარეთ ოთახი მონტაჟამდე და მის შემდეგ, დაათვალიერეთ პროექტები ან ნახეთ, როგორ ვმუშაობთ.',
-        'tabs' => [
-            'compare' => 'მანამდე და შემდეგ',
-            'gallery' => 'პროექტები',
-            'videos' => 'ვიდეო',
-        ],
+        'description' => 'რეალური ფოტოები ჩვენი ობიექტებიდან. გადაათრიეთ ზოლი და შეადარეთ ოთახი მონტაჟამდე და მის შემდეგ, ქვემოთ კი დაათვალიერეთ დასრულებული პროექტები.',
+        'compare_title' => 'მანამდე და შემდეგ',
+        'compare_text' => 'გადაათრიეთ ზოლი მარცხნივ ან მარჯვნივ.',
+        'gallery_title' => 'დასრულებული პროექტები',
+        'gallery_text' => 'დააჭირეთ პროექტს და ნახეთ ყველა ფოტო.',
+        // Shown on phones, where the projects scroll sideways.
+        'swipe' => 'გადაფურცლეთ',
         'cta_text' => 'გინდათ ასეთი ჭერი?',
         'cta' => 'უფასო აზომვის დაჯავშნა',
         'labels' => [
@@ -201,9 +188,9 @@ return [
         'items' => [
             [
                 'name' => 'ჭერი ნებისმიერ ოთახში',
-                'description' => 'მისაღები, საძინებელი, აბაზანა თუ სამზარეულო. ორთქლი და ტენი ფირს არ აზიანებს, ფასი კი მოიცავს ფირს, პროფილს და მონტაჟს. კაფელზე ან კერამო-გრანიტზე დამაგრება ცალკე ითვლება, კედლის სიგრძით. პატარა ოთახებზე მოქმედებს მინიმალური ღირებულება.',
+                'description' => 'მისაღები, საძინებელი, აბაზანა თუ სამზარეულო. ორთქლი და ტენი ფირს არ აზიანებს, ფირის ფასში პროფილიც შედის, მონტაჟი კი ცალკე ითვლება, კვადრატული მეტრით. კაფელზე ან კერამო-გრანიტზე დამაგრება ცალკე ითვლება, კედლის სიგრძით. პატარა ოთახებზე მოქმედებს მინიმალური ღირებულება.',
                 'photo' => 'concrete-room-2',
-                'prices' => ['finishes.matte', 'finishes.satin', 'finishes.gloss', 'minimum', 'walls.tile', 'walls.porcelain'],
+                'prices' => ['finishes.matte', 'finishes.satin', 'finishes.gloss', 'work', 'minimum', 'walls.tile', 'walls.porcelain'],
                 'preset' => [],
             ],
             [
@@ -233,12 +220,15 @@ return [
         // Small rooms are charged at least this much for the ceiling itself.
         'minimum' => ['name' => 'ერთი ჭერის მინიმუმი', 'price' => 180],
 
-        // Ceiling film + profile + installation, per square meter.
+        // Ceiling film + profile, per square meter. Our work is the separate `work` line below.
         'finishes' => [
             'matte' => ['name' => 'მქრქალი', 'price' => 25, 'unit' => 'მ²'],
-            'satin' => ['name' => 'სატინი', 'price' => 27, 'unit' => 'მ²'],
-            'gloss' => ['name' => 'პრიალა', 'price' => 29, 'unit' => 'მ²'],
+            'satin' => ['name' => 'სატინი', 'price' => 35, 'unit' => 'მ²'],
+            'gloss' => ['name' => 'პრიალა', 'price' => 40, 'unit' => 'მ²'],
         ],
+
+        // Our work, charged on top of the film for every square meter of ceiling.
+        'work' => ['name' => 'ჭერის მონტაჟი', 'price' => 50, 'unit' => 'მ²'],
 
         // The profile is fixed to the walls, and drilling into tile or porcelain takes longer, so
         // those walls add a charge per meter of the room's perimeter. `label` is the calculator
@@ -287,7 +277,7 @@ return [
             'walls_hint' => 'პროფილი კედელზე მაგრდება, ამიტომ ფასი კედლის მასალაზეც არის დამოკიდებული.',
             'wall_included' => 'ფასში შედის',
             'extras' => 'დამატებით',
-            'ceiling' => 'ფირი და მონტაჟი',
+            'ceiling' => 'ფირი და პროფილი',
             'minimum' => 'მინიმალური ღირებულება',
             'summary' => 'შეფასება',
             'total' => 'სულ',
@@ -311,7 +301,7 @@ return [
             'notes' => [
                 'თანხა საორიენტაციოა და ეფუძნება თქვენ მიერ შეყვანილ ზომებს.',
                 'საბოლოო ფასს ხელოსანი აზომვისას დააზუსტებს. აზომვა უფასოა და არაფერს გავალდებულებს.',
-                'ფასი მოიცავს ფირს, პროფილს და მონტაჟს.',
+                'ფირის ფასში შედის პროფილი, მონტაჟი კი ცალკე ითვლება, კვადრატული მეტრით.',
             ],
             'contact_title' => 'აზომვის დასაჯავშნად დაგვიკავშირდით',
             'filename' => 'plafondi-estimate',
@@ -338,11 +328,11 @@ return [
         'items' => [
             [
                 'question' => 'რა ღირს გასაჭიმი ჭერი?',
-                'answer' => 'ფასი ფაქტურაზეა დამოკიდებული: მქრქალი ჭერის კვადრატული მეტრი {finishes.matte} ₾ ღირს, სატინის {finishes.satin} ₾, პრიალასი კი {finishes.gloss} ₾. ფასში შედის ფირი, პროფილი და მონტაჟი. ერთი ჭერის მინიმალური ღირებულებაა {minimum} ₾. თქვენი ოთახის ფასს კალკულატორში ზომების ჩაწერით ნახავთ.',
+                'answer' => 'ფასი ფაქტურაზეა დამოკიდებული: მქრქალი ჭერის კვადრატული მეტრი {finishes.matte} ₾ ღირს, სატინის {finishes.satin} ₾, პრიალასი კი {finishes.gloss} ₾. ფირის ფასში შედის პროფილი, მონტაჟი კი ცალკე ითვლება: {work} ₾ კვადრატულ მეტრზე. ერთი ჭერის მინიმალური ღირებულებაა {minimum} ₾. თქვენი ოთახის ფასს კალკულატორში ზომების ჩაწერით ნახავთ.',
             ],
             [
                 'question' => 'რა შედის ფასში და რა ითვლება ცალკე?',
-                'answer' => 'კვადრატული მეტრის ფასი მოიცავს ფირს, პროფილს და მონტაჟს. ცალკე ითვლება სანათის წერტილი ({extras.lights} ₾), მილი ან სავენტილაციო ხვრელი ({extras.pipes} ₾), დამატებითი კუთხე ({extras.corners} ₾), ფარდის ნიშა ({extras.curtain} ₾ მეტრზე) და ჩრდილოვანი პროფილი ({perimeter.shadow} ₾ მეტრზე). კაფელზე დამაგრება კედლის ყოველ მეტრზე {walls.tile} ₾-ით ძვირდება, კერამო-გრანიტზე {walls.porcelain} ₾-ით.',
+                'answer' => 'ფირის კვადრატული მეტრის ფასი პროფილსაც მოიცავს. ცალკე ითვლება მონტაჟი ({work} ₾ მ²-ზე), სანათის წერტილი ({extras.lights} ₾), მილი ან სავენტილაციო ხვრელი ({extras.pipes} ₾), დამატებითი კუთხე ({extras.corners} ₾), ფარდის ნიშა ({extras.curtain} ₾ მეტრზე) და ჩრდილოვანი პროფილი ({perimeter.shadow} ₾ მეტრზე). კაფელზე დამაგრება კედლის ყოველ მეტრზე {walls.tile} ₾-ით ძვირდება, კერამო-გრანიტზე {walls.porcelain} ₾-ით.',
             ],
             [
                 'question' => 'რა განსხვავებაა მქრქალ, სატინსა და პრიალა ჭერს შორის?',

@@ -16,7 +16,7 @@ class HomePageTest extends TestCase
             $response->assertSee('id="'.$id.'"', false);
         }
 
-        // The before/after photos, projects and videos share the projects section.
+        // The before/after photos and the projects share the projects section.
         $response->assertDontSee('id="results"', false);
     }
 
@@ -28,24 +28,26 @@ class HomePageTest extends TestCase
         $this->assertSame('#projects', config('homepage.nav.items.0.href'));
     }
 
-    public function test_our_work_opens_on_before_and_after_with_the_other_tabs_hidden(): void
+    public function test_our_work_shows_before_and_after_and_the_projects_without_tabs(): void
     {
         $response = $this->get('/');
-        $tabs = config('homepage.projects.tabs');
+        $projects = config('homepage.projects');
 
+        // Everything is on show: nothing hides behind a tab.
         $response->assertSeeInOrder([
-            'role="tablist"',
-            'aria-selected="true"', $tabs['compare'],
-            'aria-selected="false"', $tabs['gallery'],
-            'aria-selected="false"', $tabs['videos'],
-            'id="projects-panel-compare" role="tabpanel" aria-labelledby="projects-tab-compare" class',
-            'id="projects-panel-gallery" role="tabpanel" aria-labelledby="projects-tab-gallery" hidden',
-            'id="projects-panel-videos" role="tabpanel" aria-labelledby="projects-tab-videos" hidden',
-            config('homepage.projects.cta'),
+            $projects['compare_title'], 'data-compare',
+            $projects['gallery_title'], 'data-gallery',
+            $projects['cta'],
         ], false);
+        $response->assertDontSee('role="tablist"', false);
+        $response->assertDontSee('role="tabpanel"', false);
+
+        // The low-quality videos were taken off the page.
+        $response->assertDontSee('<video', false);
+        $response->assertDontSee('videos/', false);
     }
 
-    public function test_before_and_after_photos_and_videos_are_shown(): void
+    public function test_before_and_after_photos_are_shown(): void
     {
         $response = $this->get('/');
         $section = config('homepage.transformation');
@@ -58,21 +60,6 @@ class HomePageTest extends TestCase
                 $pair['title'],
             ], false);
         }
-
-        foreach ($section['videos'] as $video) {
-            // Versioned, so a copy cached in a bad state by Cloudflare or a phone is not reused.
-            foreach (['mp4', 'webp'] as $type) {
-                $path = 'videos/'.$video['file'].'.'.$type;
-                $response->assertSee($path.'?v='.substr(md5_file(public_path($path)), 0, 8), false);
-            }
-            $this->assertFileExists(public_path('videos/'.$video['file'].'.mp4'));
-            $this->assertFileExists(public_path('videos/'.$video['file'].'.webp'));
-        }
-
-        // Silent, inline and not loaded before it is needed.
-        $response->assertSee('muted', false);
-        $response->assertSee('playsinline', false);
-        $response->assertSee('preload="none"', false);
     }
 
     public function test_projects_show_their_titles_and_cover_photos(): void
@@ -120,8 +107,9 @@ class HomePageTest extends TestCase
 
         $response->assertSeeInOrder([
             'მქრქალი', '25 ₾', '/ მ²',
-            'სატინი', '27 ₾', '/ მ²',
-            'პრიალა', '29 ₾', '/ მ²',
+            'სატინი', '35 ₾', '/ მ²',
+            'პრიალა', '40 ₾', '/ მ²',
+            'ჭერის მონტაჟი', '50 ₾', '/ მ²',
             'ერთი ჭერის მინიმუმი', '180 ₾',
             'დამაგრება კაფელზე', '+3 ₾', '/ მ',
             'დამაგრება კერამო-გრანიტზე', '+6 ₾', '/ მ',

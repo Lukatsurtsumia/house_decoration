@@ -147,9 +147,10 @@ class LocalizationTest extends TestCase
         $russian = Content::get('ru');
         $estimate = Estimate::fromRooms([$room], $russian['pricing'], $russian['calculator']['labels']);
 
-        $this->assertSame('Полотно и монтаж (Матовый)', $estimate->rooms[0]['lines'][0]['label']);
-        $this->assertSame('Крепление к плитке', $estimate->rooms[0]['lines'][1]['label']);
-        $this->assertSame(501.0, $estimate->total);
+        $this->assertSame('Полотно и профиль (Матовый)', $estimate->rooms[0]['lines'][0]['label']);
+        $this->assertSame('Монтаж потолка', $estimate->rooms[0]['lines'][1]['label']);
+        $this->assertSame('Крепление к плитке', $estimate->rooms[0]['lines'][2]['label']);
+        $this->assertSame(1401.0, $estimate->total);
     }
 
     /**

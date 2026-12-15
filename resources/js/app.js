@@ -223,7 +223,7 @@ if (heroSlideshow) {
 const calculator = document.querySelector('[data-calculator]');
 
 if (calculator) {
-    const { currency, minimum, finishes, walls, extras, perimeter, dimensions, maxRooms, labels, intl } = JSON.parse(
+    const { currency, minimum, work, finishes, walls, extras, perimeter, dimensions, maxRooms, labels, intl } = JSON.parse(
         calculator.dataset.calculatorConfig,
     );
     const finishKeys = Object.keys(finishes);
@@ -302,6 +302,8 @@ if (calculator) {
                 detail: ceilingCost < minimum ? labels.minimum : `${number.format(area)} ${finish.unit} × ${formatMoney(finish.price)}`,
                 amount: Math.max(ceilingCost, minimum),
             },
+            // Our work is charged on top of the film, for every square meter.
+            { label: work.name, detail: `${number.format(area)} ${work.unit} × ${formatMoney(work.price)}`, amount: area * work.price },
         ];
 
         // Tile and porcelain walls add a fixing charge along the whole perimeter.
@@ -753,35 +755,6 @@ if (calculator) {
     document.fonts?.ready.then(() => renderPlan(rooms[active]));
 }
 
-// Tabs (our work: before/after, projects, video). A click or the arrow keys open a tab; the sliders
-// and videos inside start as they come into view, so a tab opened later still gets its intro.
-document.querySelectorAll('[data-tabs]').forEach((tabs) => {
-    const buttons = Array.from(tabs.querySelectorAll('[role="tab"]'));
-
-    const select = (selected) => {
-        buttons.forEach((button) => {
-            const active = button === selected;
-            button.setAttribute('aria-selected', String(active));
-            button.tabIndex = active ? 0 : -1;
-            document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
-        });
-    };
-
-    buttons.forEach((button, index) => {
-        button.addEventListener('click', () => select(button));
-
-        button.addEventListener('keydown', (event) => {
-            const targets = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: buttons.length - 1 };
-            if (!(event.key in targets)) return;
-
-            event.preventDefault();
-            const next = buttons[(targets[event.key] + buttons.length) % buttons.length];
-            select(next);
-            next.focus();
-        });
-    });
-});
-
 // Before/after sliders: drag the line (or tap a spot, or use the arrow keys) to show more of either
 // photo. When a slider scrolls into view the line sweeps across to the full "after" once, then
 // settles in the middle with a "drag" hint.
@@ -948,48 +921,6 @@ if (comparisons.length && 'IntersectionObserver' in window && !prefersReducedMot
 
     comparisons.forEach((figure) => compareObserver.observe(figure));
 }
-
-// Short silent videos play while on screen and pause when scrolled away. The button pauses them
-// for good; with reduced motion nothing starts on its own.
-document.querySelectorAll('[data-autoplay-video]').forEach((video) => {
-    const button = video.parentElement.querySelector('[data-video-toggle]');
-    let stoppedByVisitor = prefersReducedMotion;
-    let visible = false;
-
-    const sync = () => {
-        const playing = !video.paused;
-        button.dataset.playing = String(playing);
-        button.setAttribute('aria-label', playing ? button.dataset.labelPause : button.dataset.labelPlay);
-    };
-
-    const playIfWanted = () => {
-        if (visible && !stoppedByVisitor) video.play().catch(() => {});
-    };
-
-    video.addEventListener('play', sync);
-    video.addEventListener('pause', sync);
-
-    button.addEventListener('click', () => {
-        if (video.paused) {
-            stoppedByVisitor = false;
-            video.play().catch(() => {});
-        } else {
-            stoppedByVisitor = true;
-            video.pause();
-        }
-    });
-
-    if ('IntersectionObserver' in window) {
-        new IntersectionObserver(
-            ([entry]) => {
-                visible = entry.isIntersecting;
-                if (visible) playIfWanted();
-                else video.pause();
-            },
-            { threshold: 0.5 },
-        ).observe(video);
-    }
-});
 
 // Projects: each card opens a full-screen viewer that steps through every photo of every project.
 const gallery = document.querySelector('[data-gallery]');

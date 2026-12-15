@@ -23,7 +23,7 @@ return [
 
     'seo' => [
         'title' => 'Stretch Ceilings in Tbilisi: Prices and Installation',
-        'description' => 'Stretch ceiling installation in Tbilisi, Mtskheta and Rustavi. Matte, satin and gloss ceilings from :price per m². Calculate your price online and book a free measurement.',
+        'description' => 'Stretch ceiling installation in Tbilisi, Mtskheta and Rustavi. Matte, satin and gloss film from :price per m². Calculate your price online and book a free measurement.',
         'offer' => ':finish stretch ceiling',
         'image' => ['path' => 'images/og-image-en.jpg'],
     ],
@@ -44,7 +44,7 @@ return [
         'title' => 'A ceiling that sets',
         'title_accent' => 'the character of a room',
         'description' => 'Modern stretch ceilings, refined lighting and architectural details: precise installation and a flawless finish, without tearing out the old ceiling.',
-        'price_label' => 'Price',
+        'price_label' => 'Film price',
         'measure_label' => 'Measurement',
         'measure_value' => 'Free',
         'primary_cta' => 'Calculate the price',
@@ -80,34 +80,22 @@ return [
             'after' => 'After',
             'compare' => 'Compare',
             'drag' => 'Drag the line',
-            'play' => 'Play video',
-            'pause' => 'Pause video',
         ],
         'pairs' => [
             ['title' => 'Ceiling with a chandelier'],
             ['title' => 'Ceiling with spotlights'],
-        ],
-        'process_title' => 'How we work',
-        'steps' => [
-            ['title' => 'Free measurement', 'text' => 'We visit, measure the room and tell you the exact price on the spot.'],
-            ['title' => 'Installation', 'text' => 'We fix the profile to the walls and stretch the film. There is no need to remove the old ceiling.'],
-            ['title' => 'The result', 'text' => 'A smooth white ceiling with no cracks or wiring in sight.'],
-        ],
-        'videos' => [
-            ['title' => 'Installation in progress', 'caption' => 'Fixing the profile along the walls'],
-            ['title' => 'The finished apartment', 'caption' => 'The same apartment with stretch ceilings'],
         ],
     ],
 
     'projects' => [
         'eyebrow' => 'Our work',
         'title' => 'Completed projects',
-        'description' => 'Real photos and video from our own jobs. Compare a room before and after installation, browse our projects or see how we work.',
-        'tabs' => [
-            'compare' => 'Before & after',
-            'gallery' => 'Projects',
-            'videos' => 'Video',
-        ],
+        'description' => 'Real photos from our own jobs. Drag the line to compare a room before and after installation, then browse the finished projects below.',
+        'compare_title' => 'Before & after',
+        'compare_text' => 'Drag the line left or right.',
+        'gallery_title' => 'Finished projects',
+        'gallery_text' => 'Tap a project to see all its photos.',
+        'swipe' => 'Swipe',
         'cta_text' => 'Want a ceiling like this?',
         'cta' => 'Book a free measurement',
         'labels' => [
@@ -136,7 +124,7 @@ return [
         'items' => [
             [
                 'name' => 'A ceiling for any room',
-                'description' => 'Living room, bedroom, bathroom or kitchen. Steam and moisture do not harm the film, and the price includes the film, profile and installation. Fixing into tiles or porcelain stoneware is charged separately, per meter of wall. A minimum charge applies to small rooms.',
+                'description' => 'Living room, bedroom, bathroom or kitchen. Steam and moisture do not harm the film, the film price includes the profile, and installation is charged separately, per square meter. Fixing into tiles or porcelain stoneware is charged separately, per meter of wall. A minimum charge applies to small rooms.',
             ],
             [
                 'name' => 'Lights and fittings',
@@ -153,6 +141,7 @@ return [
         'from_prefix' => 'from ',
         'from' => '',
         'minimum' => ['name' => 'Minimum per ceiling'],
+        'work' => ['name' => 'Ceiling installation', 'unit' => 'm²'],
         'finishes' => [
             'matte' => ['name' => 'Matte', 'unit' => 'm²'],
             'satin' => ['name' => 'Satin', 'unit' => 'm²'],
@@ -195,7 +184,7 @@ return [
             'walls_hint' => 'The profile is fixed to the walls, so the wall material affects the price too.',
             'wall_included' => 'Included',
             'extras' => 'Extras',
-            'ceiling' => 'Film and installation',
+            'ceiling' => 'Film and profile',
             'minimum' => 'Minimum charge',
             'summary' => 'Estimate',
             'total' => 'Total',
@@ -217,7 +206,7 @@ return [
             'notes' => [
                 'The amount is approximate and based on the sizes you entered.',
                 'Our installer confirms the final price when measuring. The measurement is free and without obligation.',
-                'The price includes the film, profile and installation.',
+                'The film price includes the profile; installation is charged separately, per square meter.',
             ],
             'contact_title' => 'To book a measurement, contact us',
         ],
@@ -239,11 +228,11 @@ return [
         'items' => [
             [
                 'question' => 'How much does a stretch ceiling cost?',
-                'answer' => 'The price depends on the finish: a square meter of matte ceiling costs {finishes.matte} ₾, satin {finishes.satin} ₾ and gloss {finishes.gloss} ₾. The price includes the film, profile and installation. The minimum per ceiling is {minimum} ₾. To see the price for your room, enter its size in the calculator.',
+                'answer' => 'The price depends on the finish: a square meter of matte ceiling costs {finishes.matte} ₾, satin {finishes.satin} ₾ and gloss {finishes.gloss} ₾. The film price includes the profile, and installation is charged separately: {work} ₾ per square meter. The minimum per ceiling is {minimum} ₾. To see the price for your room, enter its size in the calculator.',
             ],
             [
                 'question' => 'What is included in the price, and what costs extra?',
-                'answer' => 'The price per square meter includes the film, profile and installation. Charged separately: light points ({extras.lights} ₾ each), pipe or vent openings ({extras.pipes} ₾ each), extra corners ({extras.corners} ₾ each), a curtain niche ({extras.curtain} ₾ per meter) and a shadow gap profile ({perimeter.shadow} ₾ per meter). Fixing into tiles adds {walls.tile} ₾ per meter of wall, and into porcelain stoneware {walls.porcelain} ₾.',
+                'answer' => 'The price per square meter of film includes the profile. Charged separately: installation ({work} ₾ per m²), light points ({extras.lights} ₾ each), pipe or vent openings ({extras.pipes} ₾ each), extra corners ({extras.corners} ₾ each), a curtain niche ({extras.curtain} ₾ per meter) and a shadow gap profile ({perimeter.shadow} ₾ per meter). Fixing into tiles adds {walls.tile} ₾ per meter of wall, and into porcelain stoneware {walls.porcelain} ₾.',
             ],
             [
                 'question' => 'What is the difference between matte, satin and gloss ceilings?',

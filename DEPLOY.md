@@ -33,10 +33,10 @@ can issue its Let's Encrypt certificates.
 5. **Health check** (optional): path `/up`, port `8080`.
 6. **Advanced → Gzip Compression: off.** Coolify's proxy otherwise compresses every file,
    videos included, and a compressed file cannot be sent in parts. iPhones (Safari) only play
-   a video that can be, so the videos stay blank there. Text files are still compressed by
-   nginx inside the container and by Cloudflare. To check after a deploy:
-   `curl -s -o /dev/null -w '%{http_code}\n' -r 0-1 https://plafondi.com/videos/installation.mp4`
-   must print `206`. (Use the address from the page source, with its `?v=`.)
+   a video that can be, so videos stay blank there. Text files are still compressed by nginx
+   inside the container and by Cloudflare. The page has no videos at the moment (removed on
+   2026-12-15 for low quality); if they come back, check after a deploy that
+   `curl -s -o /dev/null -w '%{http_code}\n' -r 0-1 <video address with its ?v=>` prints `206`.
 
 ## 4. Environment variables
 
