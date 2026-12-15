@@ -226,7 +226,7 @@ return [
     // Single source of truth for prices (GEL).
     'pricing' => [
         'currency' => '₾',
-        // "21 ₾-დან": Georgian puts "from" after the price; Russian and English put it before.
+        // "25 ₾-დან": Georgian puts "from" after the price; Russian and English put it before.
         'from_prefix' => '',
         'from' => '-დან',
 
@@ -235,9 +235,9 @@ return [
 
         // Ceiling film + profile + installation, per square meter.
         'finishes' => [
-            'matte' => ['name' => 'მქრქალი', 'price' => 21, 'unit' => 'მ²'],
-            'satin' => ['name' => 'სატინი', 'price' => 23, 'unit' => 'მ²'],
-            'gloss' => ['name' => 'პრიალა', 'price' => 25, 'unit' => 'მ²'],
+            'matte' => ['name' => 'მქრქალი', 'price' => 25, 'unit' => 'მ²'],
+            'satin' => ['name' => 'სატინი', 'price' => 27, 'unit' => 'მ²'],
+            'gloss' => ['name' => 'პრიალა', 'price' => 29, 'unit' => 'მ²'],
         ],
 
         // The profile is fixed to the walls, and drilling into tile or porcelain takes longer, so

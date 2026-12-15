@@ -149,7 +149,7 @@ class LocalizationTest extends TestCase
 
         $this->assertSame('Полотно и монтаж (Матовый)', $estimate->rooms[0]['lines'][0]['label']);
         $this->assertSame('Крепление к плитке', $estimate->rooms[0]['lines'][1]['label']);
-        $this->assertSame(429.0, $estimate->total);
+        $this->assertSame(501.0, $estimate->total);
     }
 
     /**
@@ -202,6 +202,6 @@ class LocalizationTest extends TestCase
 
         $response->assertSeeInOrder(['## ქართული', '## Русский', '## English'], false);
         $response->assertSee('#### Сколько стоит натяжной потолок?', false);
-        $response->assertSee('- Matte: 21 ₾ / m²', false);
+        $response->assertSee('- Matte: 25 ₾ / m²', false);
     }
 }

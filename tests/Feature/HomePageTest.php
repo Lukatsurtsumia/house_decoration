@@ -119,9 +119,9 @@ class HomePageTest extends TestCase
         $response = $this->get('/');
 
         $response->assertSeeInOrder([
-            'მქრქალი', '21 ₾', '/ მ²',
-            'სატინი', '23 ₾', '/ მ²',
-            'პრიალა', '25 ₾', '/ მ²',
+            'მქრქალი', '25 ₾', '/ მ²',
+            'სატინი', '27 ₾', '/ მ²',
+            'პრიალა', '29 ₾', '/ მ²',
             'ერთი ჭერის მინიმუმი', '180 ₾',
             'დამაგრება კაფელზე', '+3 ₾', '/ მ',
             'დამაგრება კერამო-გრანიტზე', '+6 ₾', '/ მ',
@@ -147,7 +147,7 @@ class HomePageTest extends TestCase
 
     public function test_hero_shows_the_cheapest_finish_price(): void
     {
-        $this->get('/')->assertSee('21 ₾-დან');
+        $this->get('/')->assertSee('25 ₾-დან');
     }
 
     public function test_hero_shows_only_photos_of_our_own_work(): void

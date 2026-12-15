@@ -30,9 +30,9 @@ class EstimatePdfTest extends TestCase
             ]),
         ], config('homepage.pricing'), config('homepage.calculator.labels'));
 
-        // 18 m² × 21 ₾; a 4 m² room pays the 180 ₾ minimum; 20 m² × 25 + 24 + 10 + 330 + 18 m × 22.
-        $this->assertSame([378.0, 180.0, 1260.0], array_column($estimate->rooms, 'total'));
-        $this->assertSame(1818.0, $estimate->total);
+        // 18 m² × 25 ₾; a 4 m² room pays the 180 ₾ minimum; 20 m² × 29 + 24 + 10 + 330 + 18 m × 22.
+        $this->assertSame([450.0, 180.0, 1340.0], array_column($estimate->rooms, 'total'));
+        $this->assertSame(1970.0, $estimate->total);
         $this->assertSame(42.0, $estimate->area);
         $this->assertSame(config('homepage.calculator.labels.minimum'), $estimate->rooms[1]['lines'][0]['note']);
     }
@@ -47,7 +47,7 @@ class EstimatePdfTest extends TestCase
         ], config('homepage.pricing'), config('homepage.calculator.labels'));
 
         // Each room has 17 m of wall: plain walls add nothing, tile adds 17 × 3 ₾, porcelain 17 × 6 ₾.
-        $this->assertSame([378.0, 378.0, 429.0, 480.0], array_column($estimate->rooms, 'total'));
+        $this->assertSame([450.0, 450.0, 501.0, 552.0], array_column($estimate->rooms, 'total'));
         $this->assertCount(1, $estimate->rooms[1]['lines']);
         $this->assertSame(config('homepage.pricing.walls.tile.name'), $estimate->rooms[2]['lines'][1]['label']);
         $this->assertSame(17.0, $estimate->rooms[2]['lines'][1]['quantity']);

@@ -29,7 +29,7 @@ class SeoTest extends TestCase
 
         $response->assertSee('<title>გასაჭიმი ჭერები თბილისში: ფასები და მონტაჟი | Plafondi</title>', false);
         $response->assertSee('<meta name="description" content="გასაჭიმი ჭერის მონტაჟი', false);
-        $response->assertSee('21 ₾-დან მ²-ზე', false);
+        $response->assertSee('25 ₾-დან მ²-ზე', false);
         $response->assertSee('<link rel="canonical" href="https://plafondi.com/">', false);
         $response->assertSee('<meta property="og:image" content="'.asset('images/og-image.jpg').'?v=', false);
     }
@@ -54,7 +54,7 @@ class SeoTest extends TestCase
 
         $this->assertSame('Plafondi', $business['name']);
         $this->assertSame(['თბილისი', 'მცხეთა', 'რუსთავი'], array_column($business['areaServed'], 'name'));
-        $this->assertSame([21, 23, 25], array_column(array_column($business['hasOfferCatalog']['itemListElement'], 'priceSpecification'), 'price'));
+        $this->assertSame([25, 27, 29], array_column(array_column($business['hasOfferCatalog']['itemListElement'], 'priceSpecification'), 'price'));
     }
 
     public function test_placeholder_contacts_are_not_given_to_google(): void
@@ -126,7 +126,7 @@ class SeoTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('# Plafondi', false);
-        $response->assertSee('- მქრქალი: 21 ₾ / მ²', false);
+        $response->assertSee('- მქრქალი: 25 ₾ / მ²', false);
         $response->assertSee('#### რა ღირს გასაჭიმი ჭერი?', false);
         $response->assertDontSee('+995 555 00 00 00', false);
     }
